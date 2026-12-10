@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153323-8E57-Meeussen-A381265-Two-Layer-Solid-Partitions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove Meeussen's conjecture that for every natural number $n\\ge 3$, the number $a(n)$ of two-layer solid partitions with $n$ cells in the first layer and exactly three cells in the second satisfies\n$$\na(n)=3\\bigl(2P(n)-R(n)-2p(n)+1\\bigr).\n$$",
+          "title": "Meeussen's conjecture on two-layer solid partitions with three cells in the second layer",
+          "value": "The formula expresses a count of nested plane partitions in terms of ordinary partition numbers and two familiar plane partition sequences."
+        },
+        "zh": {
+          "statement": "证明 Meeussen 的猜想。对每个自然数 $n\\ge 3$，记 $a(n)$ 为第一层有 $n$ 个格点、第二层恰有三个格点的两层立体分拆的数目。则\n$$\na(n)=3\\bigl(2P(n)-R(n)-2p(n)+1\\bigr).\n$$",
+          "title": "Meeussen 关于第二层有三个格点的两层立体分拆的猜想",
+          "value": "该公式用普通整数分拆数和两个经典的平面分拆数列表示嵌套平面分拆的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wouter Meeussen"
+        ],
+        "locator": "COMMENTS, the sentence beginning “Conjecture: equal to”, read with OFFSET (3,1) and the EXAMPLE at $n=3$.",
+        "path": "README.md",
+        "prior_credit": "Wouter Meeussen proposed the identity in OEIS A381265. The cited Trureturing theorem proves the full identity and also covers the zero extension to $n=0,1,2$.",
+        "revision": "7ae75ea6ea87b76da9e872ab26eca05c7cf5df35",
+        "sha256": "6b2a2967b32af06a9f2df5568e6d25863ccfa425816f25c1dd0555763f81a34a"
+      },
+      "state": "preparing",
+      "target_digest": "ebae6e334d4ca234932f154b476089d088b6e7714cf0edb6c57a2125d3674dd3"
+    }
+  }
 }
