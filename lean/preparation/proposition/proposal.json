@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every natural number $n\\ge 3$, the number $a(n)$ of two-layer solid partitions with $n$ cells in the first layer",
+      "id": "index-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $\\mathbb{N}=\\{0,1,2,\\ldots\\}$. A plane partition of size $m$ is a lower set of $m$ cells in $\\mathbb{N}^3$ ordered coordinatewise. In other words, if it contains $x$ and $y_i\\le x_i$ for each coordinate $i$, then it contains $y$.",
+      "id": "plane-partition",
+      "lean_fragment": "def A381265.IsPlanePartition (n : ℕ) (I : Finset (Fin 3 → ℕ)) : Prop :=\n  IsLowerSet (I : Set (Fin 3 → ℕ)) ∧ I.card = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A two-layer solid partition here is an ordered pair $(P_1,P_2)$ of plane partitions with $P_2\\subseteq P_1$, $|P_1|=n$, and $|P_2|=3$. The index $n$ measures the first layer. The total number of cells is $n+3$.",
+      "id": "nested-layers",
+      "lean_fragment": "noncomputable def A381265.layerCount (n : ℕ) : ℕ :=\n  {p : Finset (Fin 3 → ℕ) × Finset (Fin 3 → ℕ) |\n    A381265.IsPlanePartition n p.1 ∧ A381265.IsPlanePartition 3 p.2 ∧ p.2 ⊆ p.1}.ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$P(n)$ for the number of all plane partitions of size $n$ (A000219)",
+      "id": "all-plane-count",
+      "lean_fragment": "noncomputable def A381265.planeCount (n : ℕ) : ℕ :=\n  {I : Finset (Fin 3 → ℕ) | A381265.IsPlanePartition n I}.ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$R(n)$ for the number of these with at most two rows (A000990), and $p(n)$ for the number of ordinary integer partitions of $n$ (A000041). Taking the first coordinate as the row index, the row restriction means that each cell has first coordinate at most $1$.",
+      "id": "two-row-count",
+      "lean_fragment": "noncomputable def A381265.twoRowCount (n : ℕ) : ℕ :=\n  {I : Finset (Fin 3 → ℕ) | A381265.IsPlanePartition n I ∧ ∀ c ∈ I, c 0 ≤ 1}.ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p(n)$ for the number of ordinary integer partitions of $n$ (A000041).",
+      "id": "ordinary-partition-count",
+      "lean_fragment": "      3 * (2 * (A381265.planeCount n : ℤ) - (A381265.twoRowCount n : ℤ) -\n        2 * (Fintype.card (Nat.Partition n) : ℤ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Interpret the subtractions in the identity in $\\mathbb{Z}$.",
+      "id": "integer-arithmetic",
+      "lean_fragment": "    (A381265.layerCount n : ℤ) =\n      3 * (2 * (A381265.planeCount n : ℤ) - (A381265.twoRowCount n : ℤ) -\n        2 * (Fintype.card (Nat.Partition n) : ℤ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Meeussen's conjecture that for every natural number $n\\ge 3$, the number $a(n)$ of two-layer solid partitions with $n$ cells in the first layer and exactly three cells in the second satisfies\n$$\na(n)=3\\bigl(2P(n)-R(n)-2p(n)+1\\bigr).\n$$",
+      "id": "counting-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    (A381265.layerCount n : ℤ) =\n      3 * (2 * (A381265.planeCount n : ℤ) - (A381265.twoRowCount n : ℤ) -\n        2 * (Fintype.card (Nat.Partition n) : ℤ) + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7ae75ea6ea87b76da9e872ab26eca05c7cf5df35",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the proposed equality at every natural first-layer size from three onward, using finite lower sets for the layers and integer arithmetic for the formula.",
+      "credit": "Wouter Meeussen proposed the identity in OEIS A381265, whose AUTHOR field dates the entry to 18 February 2025. Trureturing later proved the identity for all natural indices in TwoLayerSolidPartitions.result.",
+      "motivation": "A381265 asks for a formula expressing a nested plane partition count through three classical partition sequences. Its first example counts six admissible pairs of equal three-cell layers.",
+      "statement": "Prove Meeussen's conjecture that for every natural number $n\\ge 3$, the number $a(n)$ of two-layer solid partitions with $n$ cells in the first layer and exactly three cells in the second satisfies\n$$\na(n)=3\\bigl(2P(n)-R(n)-2p(n)+1\\bigr).\n$$",
+      "title": "Meeussen's conjecture on two-layer solid partitions with three cells in the second layer"
+    },
+    "zh": {
+      "contribution": "冻结目标把两层写成自然数三元组中的有限下闭集，并在第一层大小至少为三的全部自然数指标上陈述整数恒等式。",
+      "credit": "Wouter Meeussen 在 OEIS A381265 中提出恒等式，AUTHOR 栏日期为 2025 年 2 月 18 日。Trureturing 后来在 TwoLayerSolidPartitions.result 中证明了适用于所有自然数指标的恒等式。",
+      "motivation": "OEIS A381265 给出一个用三个经典分拆数列表示嵌套平面分拆计数的猜想。首个算例对应两个大小均为三的层，共有六种。",
+      "statement": "证明 Meeussen 的猜想。对每个自然数 $n\\ge 3$，记 $a(n)$ 为第一层有 $n$ 个格点、第二层恰有三个格点的两层立体分拆的数目。则\n$$\na(n)=3\\bigl(2P(n)-R(n)-2p(n)+1\\bigr).\n$$",
+      "title": "Meeussen 关于第二层有三个格点的两层立体分拆的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153323-8E57-Meeussen-A381265-Two-Layer-Solid-Partitions",
+  "review_scope": {
+    "boundary_cases": "The source starts with n = 3, when nesting forces equal layers and the OEIS example gives six pairs. The range predicate excludes 0, 1 and 2 from the frozen obligation.",
+    "correspondence": {
+      "conclusion": "The target equates the layer count with the positive identity asserted in COMMENTS, keeping the outer factor, the signs of all terms and the constant one.",
+      "correspondence": "The two manuscript counts of plane partitions are planeCount and twoRowCount. The ordinary partition count is Fintype.card (Nat.Partition n), and layerCount is the nested count.",
+      "definitions": "The manuscript models plane partitions by finite coordinatewise lower sets and the two layers by an ordered pair with the second contained in the first. The target uses these exact predicates.",
+      "hypotheses": "Every natural first-layer size at least three is admitted. The lower layer has exactly three cells, while the two-row bound applies only to the A000990 count.",
+      "reviewer": "site-review-ifxmF2wZqbWYpO0XsjN-21UKKMTFZgbPCkfftdp9Wuo",
+      "scope": "The generating function in FORMULA is the coefficient formulation of the same conjecture on the sequence range. The fixed Trureturing result covers an extension to all natural indices.",
+      "source_statement": "OEIS A381265 COMMENTS states an identity combining A000219, A000990 and A000041. OFFSET, EXAMPLE and the Mathematica enumerator fix its layer sizes and indexing."
+    },
+    "dependencies": "The target uses Mathlib for finite sets, pointwise order, Set.ncard, ordinary integer partitions and integer casts. The OEIS sequence references identify the corresponding counting functions.",
+    "domains": "Indices and cell coordinates are natural numbers including zero. The layers are finite lower sets in the coordinatewise order on triples, and the two sides of the formula are integers.",
+    "nonvacuity": "The first example demonstrates a nonempty counted family. For every admitted n, an initial n-cell segment on a coordinate axis contains the corresponding initial three-cell segment.",
+    "preparer": "site-publication-7ae75ea6ea87b76da9e872ab26eca05c7cf5df35",
+    "reviewer": "site-review-ifxmF2wZqbWYpO0XsjN-21UKKMTFZgbPCkfftdp9Wuo",
+    "source_sha256": "6b2a2967b32af06a9f2df5568e6d25863ccfa425816f25c1dd0555763f81a34a",
+    "target_digest": "ebae6e334d4ca234932f154b476089d088b6e7714cf0edb6c57a2125d3674dd3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wouter Meeussen"
+    ],
+    "locator": "COMMENTS, the sentence beginning “Conjecture: equal to”, read with OFFSET (3,1) and the EXAMPLE at $n=3$.",
+    "path": "README.md",
+    "prior_credit": "Wouter Meeussen proposed the identity in OEIS A381265. The cited Trureturing theorem proves the full identity and also covers the zero extension to $n=0,1,2$.",
+    "revision": "7ae75ea6ea87b76da9e872ab26eca05c7cf5df35",
+    "sha256": "6b2a2967b32af06a9f2df5568e6d25863ccfa425816f25c1dd0555763f81a34a"
+  },
+  "source_digest": "6b2a2967b32af06a9f2df5568e6d25863ccfa425816f25c1dd0555763f81a34a",
+  "sources": {
+    "README.md": {
+      "sha256": "6b2a2967b32af06a9f2df5568e6d25863ccfa425816f25c1dd0555763f81a34a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A plane partition of size n as a lower set of cells in the coordinatewise order. -/\ndef A381265.IsPlanePartition (n : ℕ) (I : Finset (Fin 3 → ℕ)) : Prop :=\n  IsLowerSet (I : Set (Fin 3 → ℕ)) ∧ I.card = n\n\n/-- A000219 counts all plane partitions. -/\nnoncomputable def A381265.planeCount (n : ℕ) : ℕ :=\n  {I : Finset (Fin 3 → ℕ) | A381265.IsPlanePartition n I}.ncard\n\n/-- A000990 counts plane partitions with at most two rows. -/\nnoncomputable def A381265.twoRowCount (n : ℕ) : ℕ :=\n  {I : Finset (Fin 3 → ℕ) | A381265.IsPlanePartition n I ∧ ∀ c ∈ I, c 0 ≤ 1}.ncard\n\n/-- A381265 counts nested layers of sizes n and 3 in that order. -/\nnoncomputable def A381265.layerCount (n : ℕ) : ℕ :=\n  {p : Finset (Fin 3 → ℕ) × Finset (Fin 3 → ℕ) |\n    A381265.IsPlanePartition n p.1 ∧ A381265.IsPlanePartition 3 p.2 ∧ p.2 ⊆ p.1}.ncard\n\n/-- Meeussen's conjectured identity over the range of the OEIS entry. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    (A381265.layerCount n : ℤ) =\n      3 * (2 * (A381265.planeCount n : ℤ) - (A381265.twoRowCount n : ℤ) -\n        2 * (Fintype.card (Nat.Partition n) : ℤ) + 1)\n",
+    "state": "preparing",
+    "target_digest": "ebae6e334d4ca234932f154b476089d088b6e7714cf0edb6c57a2125d3674dd3"
+  },
+  "target_id": "proposition"
+}
