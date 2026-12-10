@@ -24,6 +24,30 @@
           "value": "该公式用普通整数分拆数和两个经典的平面分拆数列表示嵌套平面分拆的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The source starts with n = 3, when nesting forces equal layers and the OEIS example gives six pairs. The range predicate excludes 0, 1 and 2 from the frozen obligation.",
+        "correspondence": {
+          "conclusion": "The target equates the layer count with the positive identity asserted in COMMENTS, keeping the outer factor, the signs of all terms and the constant one.",
+          "correspondence": "The two manuscript counts of plane partitions are planeCount and twoRowCount. The ordinary partition count is Fintype.card (Nat.Partition n), and layerCount is the nested count.",
+          "definitions": "The manuscript models plane partitions by finite coordinatewise lower sets and the two layers by an ordered pair with the second contained in the first. The target uses these exact predicates.",
+          "hypotheses": "Every natural first-layer size at least three is admitted. The lower layer has exactly three cells, while the two-row bound applies only to the A000990 count.",
+          "reviewer": "site-review-ifxmF2wZqbWYpO0XsjN-21UKKMTFZgbPCkfftdp9Wuo",
+          "scope": "The generating function in FORMULA is the coefficient formulation of the same conjecture on the sequence range. The fixed Trureturing result covers an extension to all natural indices.",
+          "source_statement": "OEIS A381265 COMMENTS states an identity combining A000219, A000990 and A000041. OFFSET, EXAMPLE and the Mathematica enumerator fix its layer sizes and indexing."
+        },
+        "dependencies": "The target uses Mathlib for finite sets, pointwise order, Set.ncard, ordinary integer partitions and integer casts. The OEIS sequence references identify the corresponding counting functions.",
+        "domains": "Indices and cell coordinates are natural numbers including zero. The layers are finite lower sets in the coordinatewise order on triples, and the two sides of the formula are integers.",
+        "evidence": {
+          "audit_sha256": "f7f2f3fc7bec8eb1ca751f187674fa46d43cd1c6747f906134e943808e2ca6ad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "48439dd523c2f8b045b0b444ade01baeb3622985db72611603e964d3fdedb634"
+        },
+        "nonvacuity": "The first example demonstrates a nonempty counted family. For every admitted n, an initial n-cell segment on a coordinate axis contains the corresponding initial three-cell segment.",
+        "preparer": "site-publication-7ae75ea6ea87b76da9e872ab26eca05c7cf5df35",
+        "reviewer": "site-review-ifxmF2wZqbWYpO0XsjN-21UKKMTFZgbPCkfftdp9Wuo",
+        "source_sha256": "6b2a2967b32af06a9f2df5568e6d25863ccfa425816f25c1dd0555763f81a34a",
+        "target_digest": "ebae6e334d4ca234932f154b476089d088b6e7714cf0edb6c57a2125d3674dd3"
+      },
       "source": {
         "authors": [
           "Wouter Meeussen"
@@ -34,7 +58,7 @@
         "revision": "7ae75ea6ea87b76da9e872ab26eca05c7cf5df35",
         "sha256": "6b2a2967b32af06a9f2df5568e6d25863ccfa425816f25c1dd0555763f81a34a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ebae6e334d4ca234932f154b476089d088b6e7714cf0edb6c57a2125d3674dd3"
     }
   }

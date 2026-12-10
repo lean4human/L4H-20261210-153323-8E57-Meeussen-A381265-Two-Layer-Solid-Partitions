@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint n = 3 is included, in agreement with OFFSET 3,1 and the first entry a(3) = 6.",
+      "clause": "index-range",
+      "conclusion": "At each index satisfying the bound, the integer equality in the body of wishpool_target_prop is required.",
+      "definitions": "The count takes n as the cardinality of its first layer, matching the source enumeration with layer sizes {n, 3}.",
+      "dependencies": "OEIS OFFSET, EXAMPLE and MATHEMATICA fix the domain. Lean represents it with a natural number binder and an inclusive inequality.",
+      "hypotheses": "The sole separate hypothesis on the index is 3 ≤ n. The size and containment conditions define the counted class.",
+      "nonvacuity": "The numerical predicate is witnessed by n = 3, and that first source example exhibits valid layer pairs.",
+      "quantifiers": "The outer universal binder ranges over natural indices n, and the implication restricts each obligation to 3 ≤ n.",
+      "scope_and_credit": "This is the range of Wouter Meeussen’s OEIS conjecture. The later Trureturing theorem covers all natural indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set satisfies the size-zero definition. The size-three layer in the target therefore requires a nonempty set.",
+      "clause": "plane-partition",
+      "conclusion": "IsLowerSet on the coerced finset and the equation I.card = n impose both parts of the frozen definition.",
+      "definitions": "A finite collection of natural triples is a plane partition of size m exactly when its set is lower and its cardinality is m.",
+      "dependencies": "The target uses Mathlib’s pointwise order, Finset cardinality and IsLowerSet. The indexed lower-set reading is also recorded in the archive.",
+      "hypotheses": "Cell coordinates belong to ℕ including zero. The order on functions Fin 3 → ℕ compares all coordinates pointwise.",
+      "nonvacuity": "For each size m, the first m cells along a single axis, starting at zero, constitute a lower set of that size.",
+      "quantifiers": "For every included cell x and every cell y below x in all three coordinates, y belongs to the same set.",
+      "scope_and_credit": "This is the finite Ferrers representation used to interpret the plane partitions in Meeussen’s enumerative claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3, subset and equal cardinalities force equality of the layers, matching the six same-layer pairs in OEIS.",
+      "clause": "nested-layers",
+      "conclusion": "A381265.layerCount counts the exact class denoted by a(n). Counting at separate layer levels gives n + 3 total cells.",
+      "definitions": "The predicates on p.1 and p.2 impose lower sets with cardinalities n and three, and p.2 ⊆ p.1 gives the nesting direction.",
+      "dependencies": "This count depends on the plane partition predicate and Finset inclusion. The OEIS enumerator supplies the ordered sizes {n, 3}.",
+      "hypotheses": "Both layers use the same natural-triple ambient space. The second layer may equal the first when their sizes coincide.",
+      "nonvacuity": "For any n ≥ 3, the first n cells on an axis contain the first three cells on that axis, providing one valid ordered pair.",
+      "quantifiers": "The counting predicate filters ordered pairs p of finite sets. It counts each first and second layer choice once.",
+      "scope_and_credit": "The layer of exactly three cells identifies Meeussen’s A381265. The size-two sequence cited in CROSSREFS concerns a different class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero, the empty set contributes one plane partition to the unrestricted count.",
+      "clause": "all-plane-count",
+      "conclusion": "The natural number planeCount n is the term denoted P(n) and is multiplied by two inside the integer expression.",
+      "definitions": "Set.ncard applied to the collection passing IsPlanePartition yields the unrestricted plane partition number.",
+      "dependencies": "The source identifies A000219 as the plane partition number. At fixed n, each coordinate of an included cell is less than n, so the counted family is finite.",
+      "hypotheses": "Each member satisfies the lower-set condition and the size equation, with every coordinate axis available.",
+      "nonvacuity": "A length-n axis segment from the origin supplies one plane partition at each positive index.",
+      "quantifiers": "The set counted by planeCount ranges over every finite lower set in the three-coordinate cell space of cardinality n.",
+      "scope_and_credit": "OEIS A381265 invokes A000219 as an established counting sequence in Meeussen’s proposed equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row indexed by 1 is admitted inclusively. A cell with first coordinate 2 would lie in a third row.",
+      "clause": "two-row-count",
+      "conclusion": "A381265.twoRowCount n gives R(n), feeding the integer subtraction with coefficient negative one.",
+      "definitions": "Coordinate zero of a function Fin 3 → ℕ represents the first coordinate. Its values 0 and 1 are the two permitted row indices.",
+      "dependencies": "OEIS points to A000990 for the at-most-two-row count. The frozen predicate uses the first coordinate as specified by the manuscript.",
+      "hypotheses": "The plane partition must already have size n. The pointwise row predicate allows either one row or two, and allows the empty set when n = 0.",
+      "nonvacuity": "A lower set of n cells along a coordinate axis other than the first has first coordinate zero throughout and satisfies the row restriction.",
+      "quantifiers": "For each candidate plane partition, the row bound applies to every cell in that candidate.",
+      "scope_and_credit": "This term is the two-row plane partition sequence cited by Meeussen. The later proof uses the same first-coordinate restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero, the empty partition is the unique object in this family. The source conjecture starts at size three.",
+      "clause": "ordinary-partition-count",
+      "conclusion": "The resulting natural cardinality is cast to the integers, multiplied by two, and subtracted inside the parentheses.",
+      "definitions": "Nat.Partition n represents partitions into positive parts summing to n, with multiplicities and without an order on the parts.",
+      "dependencies": "The ordinary partition count comes from A000041 in the source and the Mathlib type Nat.Partition n in the target.",
+      "hypotheses": "The partition is of the same size n used in both plane counts and the first layer, with no row or length bound.",
+      "nonvacuity": "For every n in the stated range, the partition with a single part of size n supplies an element of Nat.Partition n.",
+      "quantifiers": "Fintype.card counts every element of the type of ordinary partitions of the fixed natural index n.",
+      "scope_and_credit": "Meeussen’s formula uses the ordinary partition number. The fixed claim calls the very same Mathlib partition type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same integer operations apply at n = 3, with all count values cast before evaluating the expression.",
+      "clause": "integer-arithmetic",
+      "conclusion": "The signed coefficients and the constant one act in ℤ, preserving ordinary subtraction across the entire right-hand side.",
+      "definitions": "The underlying counts are natural numbers. Each is cast to ℤ before the multiplications and subtractions in the identity.",
+      "dependencies": "The conclusion relies on the standard casts from ℕ to ℤ and the integer operations provided by Mathlib.",
+      "hypotheses": "The arithmetic requires only the index bound 3 ≤ n. There is no extra premise about the sizes of the terms being subtracted.",
+      "nonvacuity": "At the first index the left side is the cast of the concrete count six, so the equality has numerical content.",
+      "quantifiers": "For each admitted natural index, the numerical identity compares two expressions of type ℤ.",
+      "scope_and_credit": "This implements the arithmetic of the OEIS formula and agrees with the integer-valued equality in the Trureturing claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index n = 3 is required. The generating-function form also gives coefficients at 0, 1 and 2 with the natural zero extension of a.",
+      "clause": "counting-equality",
+      "conclusion": "The target asserts a(n) = 3(2P(n) − R(n) − 2p(n) + 1). It retains the coefficient signs, the final +1 inside the parentheses, and the outer factor three.",
+      "definitions": "The left side is the nested layer count. The right uses the unrestricted plane, two-row plane, and ordinary partition counts.",
+      "dependencies": "The COMMENTS formula and the frozen definitions determine the equality. Its later proof is referenced by the fixed Trureturing result declaration.",
+      "hypotheses": "The bound 3 ≤ n and the counted-object definitions supply the exact source range and the size-three restriction.",
+      "nonvacuity": "The OEIS example gives a(3) = 6, and for all larger indices an axis segment of size n can contain a three-cell second layer.",
+      "quantifiers": "The equality is asserted for every natural n satisfying 3 ≤ n, with the four counts evaluated at that same index.",
+      "scope_and_credit": "Wouter Meeussen proposed the conjecture in OEIS A381265. Trureturing later proved the positive identity over every natural index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "48439dd523c2f8b045b0b444ade01baeb3622985db72611603e964d3fdedb634",
+  "repository": "lean4human/L4H-20261210-153323-8E57-Meeussen-A381265-Two-Layer-Solid-Partitions",
+  "reviewer_operation": "site-review-ifxmF2wZqbWYpO0XsjN-21UKKMTFZgbPCkfftdp9Wuo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source NAME, OFFSET, COMMENTS, EXAMPLE and Mathematica enumerator jointly identify the nested layer count, its index range and the positive identity. The frozen clauses cover the universal bound, the exact layer sizes and containment, the plane and integer partition counts, and the signed formula over integers. FORMULA and the coefficient extraction in MATHEMATICA restate the COMMENTS conjecture through generating functions. The size-two sequence in CROSSREFS is described as a related sequence. AUTHOR attributes the entry to Wouter Meeussen. The separately credited fixed Trureturing theorem proves a range extension whose restriction gives the full frozen proposition.",
+  "source_digest": "6b2a2967b32af06a9f2df5568e6d25863ccfa425816f25c1dd0555763f81a34a",
+  "target_id": "proposition"
+}
